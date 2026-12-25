@@ -1,4 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FastQr</string>
-    <string name="generate_qr_code">Generate QR-Code</string>
+	<string name="app_name">FastQr</string>
+	<string name="qr_code">QR code</string>
+	<string name="generate_qr_code">Generate QR code</string>
+	<string name="read_qr_code">Read QR code</string>
+	<string name="tile_subtitle">From clipboard</string>
+	
+	<!-- Navigation -->
+	<string name="nav_create">Create</string>
+	<string name="nav_style">Style</string>
+	<string name="nav_history">History</string>
+	<string name="nav_settings">Settings</string>
+	
+	<!-- Actions -->
+	<string name="action_share">Share</string>
+	<string name="action_save">Save</string>
+	<string name="action_copy_image">Copy image</string>
+	<string name="action_copy_text">Copy text</string>
+	<string name="action_edit">Edit</string>
+	<string name="action_open">Open</string>
+	<string name="action_paste">Paste</string>
+	<string name="action_clear">Clear</string>
+	<string name="action_undo">Undo</string>
+	<string name="action_delete">Delete</string>
+	<string name="action_cancel">Cancel</string>
+	<string name="action_ok">OK</string>
+	<string name="action_pin">Pin</string>
+	<string name="action_unpin">Unpin</string>
+	<string name="action_full_screen">Show large</string>
+	<string name="action_read_image">Read a code from a picture</string>
+	
+	<!-- Messages -->
+	<string name="message_saved_pictures">Saved to Pictures/FastQr</string>
+	<string name="message_saved_downloads">Saved to Download/FastQr</string>
+	<string name="message_saved">Saved</string>
+	<string name="message_save_failed">Couldn\'t save the QR code</string>
+	<string name="message_copied">Copied</string>
+	<string name="message_no_app">No app can open this</string>
+	<string name="message_no_code_found">No QR code found in that picture</string>
+	<string name="message_picture_unreadable">Couldn\'t open that picture</string>
+	
+	<!-- Content types -->
+	<string name="type_text">Text</string>
+	<string name="type_link">Link</string>
+	<string name="type_wifi">Wi-Fi</string>
+	<string name="type_contact">Contact</string>
+	<string name="type_email">Email</string>
+	<string name="type_phone">Phone</string>
+	<string name="type_sms">Message</string>
+	<string name="type_location">Location</string>
+	<string name="type_event">Event</string>
+	
+	<!-- Create -->
+	<string name="create_empty_title">What shall we encode?</string>
+	<string name="create_empty_body">Pick a type, fill it in, and your code appears here.</string>
+	<string name="too_long_title">That\'s too much for one code</string>
+	<string name="too_long_body">A QR code holds about 2,900 characters at most, and fewer in scripts other than Latin.</string>
+	<string name="field_text">Text</string>
+	<string name="field_url">Web address</string>
+	<string name="field_ssid">Network name</string>
+	<string name="field_password">Password</string>
+	<string name="field_password_show">Show password</string>
+	<string name="field_password_hide">Hide password</string>
+	<string name="field_wifi_hidden">Hidden network</string>
+	<string name="wifi_wpa">WPA</string>
+	<string name="wifi_wep">WEP</string>
+	<string name="wifi_none">Open</string>
+	<string name="field_name">Name</string>
+	<string name="field_organization">Organization</string>
+	<string name="field_phone">Phone number</string>
+	<string name="field_email">Email address</string>
+	<string name="field_website">Website</string>
+	<string name="field_subject">Subject</string>
+	<string name="field_message">Message</string>
+	<string name="field_latitude">Latitude</string>
+	<string name="field_longitude">Longitude</string>
+	<string name="field_title">Title</string>
+	<string name="field_place">Place</string>
+	<string name="field_starts">Starts</string>
+	<string name="field_ends">Ends</string>
+	
+	<!-- Showing a code -->
+	<string name="clipboard_empty_title">Nothing to encode</string>
+	<string name="clipboard_empty_body">There is no text on your clipboard. Copy some and try again, or write it yourself.</string>
+	<string name="nothing_shared_body">That didn\'t contain any text.</string>
+	<string name="write_something">Write something</string>
+	
+	<!-- Style -->
+	<string name="style_looks">Looks</string>
+	<string name="style_saved_looks">Your looks</string>
+	<string name="style_save_look">Save this look</string>
+	<string name="style_look_removed">Look removed</string>
+	<string name="style_surprise">Surprise me</string>
+	<string name="style_modules">Pattern</string>
+	<string name="style_eye_frame">Corner frame</string>
+	<string name="style_eye_ball">Corner center</string>
+	<string name="style_colors">Colors</string>
+	<string name="style_match_theme">Match app theme</string>
+	<string name="style_match_theme_body">Uses your wallpaper colors when dynamic color is on</string>
+	<string name="style_custom_colors">Fine-tune</string>
+	<string name="color_foreground">Pattern</string>
+	<string name="color_gradient_end">Fades to</string>
+	<string name="color_eye">Corners</string>
+	<string name="color_background">Background</string>
+	<string name="color_hue">Hue</string>
+	<string name="color_saturation">Saturation</string>
+	<string name="color_brightness">Brightness</string>
+	<string name="color_hex">Hex code</string>
+	<string name="style_gradient">Gradient</string>
+	<string name="gradient_none">None</string>
+	<string name="gradient_diagonal">Diagonal</string>
+	<string name="gradient_vertical">Vertical</string>
+	<string name="gradient_radial">Radial</string>
+	<string name="style_logo">Logo</string>
+	<string name="logo_none">None</string>
+	<string name="logo_auto">By type</string>
+	<string name="logo_image">Picture</string>
+	<string name="logo_change">Choose another picture</string>
+	<string name="logo_body">A logo switches error correction to Max, so the code still scans.</string>
+	<string name="style_reliability">Reliability</string>
+	<string name="style_error_correction">Error correction</string>
+	<string name="style_error_correction_body">Higher levels survive scratches and glare, but make the code denser.</string>
+	<string name="error_correction_low">Low</string>
+	<string name="error_correction_medium">Medium</string>
+	<string name="error_correction_quartile">High</string>
+	<string name="error_correction_high">Max</string>
+	<string name="style_quiet_zone">Margin</string>
+	
+	<string name="module_square">Squares</string>
+	<string name="module_rounded">Rounded squares</string>
+	<string name="module_dots">Dots</string>
+	<string name="module_fluid">Fluid</string>
+	<string name="module_diamond">Diamonds</string>
+	<string name="module_sparkle">Sparkles</string>
+	<string name="module_bars_vertical">Vertical bars</string>
+	<string name="module_bars_horizontal">Horizontal bars</string>
+	<string name="shape_square">Square</string>
+	<string name="shape_rounded">Rounded</string>
+	<string name="shape_circle">Circle</string>
+	<string name="shape_leaf">Leaf</string>
+	<string name="shape_squircle">Soft</string>
+	<string name="shape_cookie">Cookie</string>
+	
+	<string name="preset_fluid">Fluid</string>
+	<string name="preset_classic">Classic</string>
+	<string name="preset_bubble">Bubble</string>
+	<string name="preset_cookie">Cookie</string>
+	<string name="preset_leaf">Leaf</string>
+	<string name="preset_rain">Rain</string>
+	<string name="preset_starlight">Starlight</string>
+	<string name="preset_midnight">Midnight</string>
+	
+	<string name="palette_ink">Ink</string>
+	<string name="palette_grape">Grape</string>
+	<string name="palette_lagoon">Lagoon</string>
+	<string name="palette_ember">Ember</string>
+	<string name="palette_forest">Forest</string>
+	<string name="palette_berry">Berry</string>
+	<string name="palette_cocoa">Cocoa</string>
+	<string name="palette_cobalt">Cobalt</string>
+	<string name="palette_night">Night</string>
+	
+	<string name="scan_checking">Checking…</string>
+	<string name="scan_good">Scans well</string>
+	<string name="scan_low_contrast">Low contrast</string>
+	<string name="scan_inverted">May not scan everywhere</string>
+	<string name="scan_unreadable">Won\'t scan</string>
+	
+	<!-- History -->
+	<string name="history_search">Search</string>
+	<string name="history_pinned">Pinned</string>
+	<string name="history_recent">Recent</string>
+	<string name="history_empty_title">Nothing here yet</string>
+	<string name="history_empty_body">Codes you show, share or save will turn up here.</string>
+	<string name="history_off_body">History is turned off in settings.</string>
+	<string name="history_no_match">No matches</string>
+	<string name="history_deleted">Deleted</string>
+	<string name="history_clear">Clear history</string>
+	<string name="history_clear_question">Clear history?</string>
+	<string name="history_clear_body">Pinned codes are kept.</string>
+	
+	<!-- Settings -->
+	<string name="settings_appearance">Appearance</string>
+	<string name="settings_theme">Theme</string>
+	<string name="theme_system">System</string>
+	<string name="theme_light">Light</string>
+	<string name="theme_dark">Dark</string>
+	<string name="settings_dynamic_color">Dynamic color</string>
+	<string name="settings_dynamic_color_body">Use colors from your wallpaper</string>
+	<string name="settings_accent">Accent color</string>
+	<string name="accent_violet">Violet</string>
+	<string name="accent_ocean">Ocean</string>
+	<string name="accent_mint">Mint</string>
+	<string name="accent_sunset">Sunset</string>
+	<string name="settings_pure_black">Pure black</string>
+	<string name="settings_pure_black_body">Black background in the dark theme</string>
+	<string name="settings_showing">Showing codes</string>
+	<string name="settings_brightness">Full brightness</string>
+	<string name="settings_brightness_body">Turn the screen up while a code is shown</string>
+	<string name="settings_show_content">Show content</string>
+	<string name="settings_show_content_body">Display what the code says above it</string>
+	<string name="settings_export">Saving and sharing</string>
+	<string name="settings_format">File format</string>
+	<string name="settings_size">Picture size</string>
+	<string name="settings_transparent">Transparent background</string>
+	<string name="settings_transparent_body">Leave out the background color</string>
+	<string name="settings_history">History</string>
+	<string name="settings_keep_history">Keep history</string>
+	<string name="settings_keep_history_body">Stored only on this device. Text your clipboard marks as sensitive is never kept.</string>
+	<string name="settings_shortcuts">Quick access</string>
+	<string name="settings_add_tile">Add Quick Settings tile</string>
+	<string name="settings_add_tile_body">Turn your clipboard into a QR code with one tap</string>
+	<string name="settings_about">About</string>
+	<string name="settings_version">Version</string>
+	<string name="settings_source">Source code</string>
+	
+	<!-- App shortcuts -->
+	<string name="shortcut_clipboard">From clipboard</string>
+	<string name="shortcut_wifi">Share Wi-Fi</string>
+	<string name="shortcut_contact">Share contact</string>
 </resources>

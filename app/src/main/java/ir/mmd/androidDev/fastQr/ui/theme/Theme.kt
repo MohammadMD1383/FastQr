@@ -1,50 +1,81 @@
 package ir.mmd.androidDev.fastQr.ui.theme
 
-import android.app.Activity
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.core.view.WindowCompat
+import ir.mmd.androidDev.fastQr.data.Accent
+import ir.mmd.androidDev.fastQr.data.AppSettings
+import ir.mmd.androidDev.fastQr.data.ThemeMode
+import ir.mmd.androidDev.fastQr.qr.QrColors
 
-private val DarkColorScheme = darkColorScheme()
-private val LightColorScheme = lightColorScheme()
+/** The colors of codes that match the app theme. */
+val LocalQrColors = staticCompositionLocalOf<QrColors> { error("No FastQrTheme") }
 
 @Composable
-fun FastQrTheme(
-	darkTheme: Boolean = isSystemInDarkTheme(),
-	dynamicColor: Boolean = true,
-	content: @Composable () -> Unit
-) {
-	val colorScheme = when {
-		dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-			val context = LocalContext.current
-			if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-		}
-		
-		darkTheme -> DarkColorScheme
-		else -> LightColorScheme
-	}
-	val view = LocalView.current
-	if (!view.isInEditMode) {
-		SideEffect {
-			val window = (view.context as Activity).window
-			window.statusBarColor = colorScheme.primary.toArgb()
-			WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = darkTheme
-		}
+fun AppSettings.isDark() = when (themeMode) {
+	ThemeMode.SYSTEM -> isSystemInDarkTheme()
+	ThemeMode.LIGHT -> false
+	ThemeMode.DARK -> true
+}
+
+@Composable
+fun FastQrTheme(settings: AppSettings, content: @Composable () -> Unit) {
+	val dark = settings.isDark()
+	val light = colorScheme(settings, dark = false)
+	// Codes stay dark on light even in the dark theme, because many scanners cannot read the opposite.
+	val qrColors = remember(light) {
+		QrColors(
+			foreground = light.primary.toArgb(),
+			gradientEnd = light.tertiary.toArgb(),
+			eye = light.onPrimaryContainer.toArgb(),
+			background = light.surfaceContainerLowest.toArgb()
+		)
 	}
 	
-	MaterialTheme(
-		colorScheme = colorScheme,
-		typography = Typography,
-		content = content
-	)
+	CompositionLocalProvider(LocalQrColors provides qrColors) {
+		MaterialExpressiveTheme(
+			colorScheme = when {
+				!dark -> light
+				settings.pureBlack -> colorScheme(settings, dark = true).pureBlack()
+				else -> colorScheme(settings, dark = true)
+			},
+			motionScheme = MotionScheme.expressive(),
+			typography = Typography,
+			content = content
+		)
+	}
 }
+
+@Composable
+private fun colorScheme(settings: AppSettings, dark: Boolean): ColorScheme {
+	if (settings.dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+		val context = LocalContext.current
+		return if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+	}
+	return settings.accent.scheme(dark)
+}
+
+fun Accent.scheme(dark: Boolean) = when (this) {
+	Accent.VIOLET -> if (dark) VioletDarkScheme else VioletLightScheme
+	Accent.OCEAN -> if (dark) OceanDarkScheme else OceanLightScheme
+	Accent.MINT -> if (dark) MintDarkScheme else MintLightScheme
+	Accent.SUNSET -> if (dark) SunsetDarkScheme else SunsetLightScheme
+}
+
+private fun ColorScheme.pureBlack() = copy(
+	background = Color.Black,
+	surface = Color.Black,
+	surfaceDim = Color.Black,
+	surfaceContainerLowest = Color.Black
+)
