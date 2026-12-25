@@ -1,9 +1,18 @@
+import java.util.Properties
+
 plugins {
 	// AGP 9 compiles Kotlin itself, so there is no separate kotlin-android plugin.
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.compose)
 	alias(libs.plugins.kotlin.serialization)
 }
+
+// Release signing: signing.properties for local builds, environment variables on CI.
+val signing = Properties().apply {
+	rootProject.file("signing.properties").takeIf { it.isFile }?.inputStream()?.use { load(it) }
+}
+fun signingValue(key: String, env: String): String? =
+	signing.getProperty(key) ?: providers.environmentVariable(env).orNull?.takeIf { it.isNotBlank() }
 
 android {
 	namespace = "ir.mmd.androidDev.fastQr"
@@ -19,12 +28,32 @@ android {
 		versionName = "2.0.0"
 	}
 	
+	signingConfigs {
+		val store = signingValue("storeFile", "SIGNING_STORE_FILE")
+		if (store != null) {
+			create("release") {
+				storeFile = rootProject.file(store)
+				storePassword = signingValue("storePassword", "SIGNING_STORE_PASSWORD")
+				keyAlias = signingValue("keyAlias", "SIGNING_KEY_ALIAS")
+				keyPassword = signingValue("keyPassword", "SIGNING_KEY_PASSWORD")
+					?: signingValue("storePassword", "SIGNING_STORE_PASSWORD")
+			}
+		}
+	}
+	
 	buildTypes {
 		release {
 			isMinifyEnabled = true
 			isShrinkResources = true
 			proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+			signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
 		}
+	}
+	
+	lint {
+		warningsAsErrors = false
+		abortOnError = true
+		disable += listOf("GradleDependency", "AndroidGradlePluginVersion", "NewerVersionAvailable")
 	}
 	
 	compileOptions {

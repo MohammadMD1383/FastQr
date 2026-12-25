@@ -1,0 +1,63 @@
+# Push a tag such as v2.0.0 (or start manually from Actions) to build the signed APK and publish it.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SIGNING_STORE_FILE: release.jks
+      SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
+      SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
+      SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the version and the signing key
+        env:
+          KEYSTORE: ${{ secrets.SIGNING_KEYSTORE_BASE64 }}
+        run: |
+          version="$(sed -n 's/.*versionName = "\(.*\)"/\1/p' app/build.gradle.kts)"
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            tag="${{ github.ref_name }}"
+            if [[ "$tag" != "v$version" ]]; then
+              echo "::error::The tag is $tag, but versionName in app/build.gradle.kts is $version."
+              exit 1
+            fi
+          else
+            tag="v$version"
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+          if [[ -z "$KEYSTORE" || -z "$SIGNING_STORE_PASSWORD" || -z "$SIGNING_KEY_ALIAS" ]]; then
+            echo "::error::Missing signing secrets (SIGNING_KEYSTORE_BASE64, SIGNING_STORE_PASSWORD, SIGNING_KEY_ALIAS)."
+            exit 1
+          fi
+          base64 -d <<<"$KEYSTORE" > "$SIGNING_STORE_FILE"
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Test and build
+        run: ./gradlew :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+      - name: Publish the APK
+        run: |
+          mkdir -p out
+          cp "app/build/outputs/apk/release/app-release.apk" "out/fastqr-${TAG#v}.apk"
+          (cd out && sha256sum *.apk > SHA256SUMS.txt)
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            gh release create "$TAG" out/* --title "FastQr ${TAG#v}" --generate-notes --verify-tag
+          else
+            gh release create "$TAG" out/* --title "FastQr ${TAG#v}" --generate-notes --target "${{ github.sha }}"
+          fi
+      - name: Remove the key
+        if: always()
+        run: rm -f "$SIGNING_STORE_FILE"

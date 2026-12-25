@@ -10,3 +10,8 @@
 local.properties
 /app/release
 .kotlin
+signing.properties
+*.jks
+*.keystore
+*.p12
+*.pem
