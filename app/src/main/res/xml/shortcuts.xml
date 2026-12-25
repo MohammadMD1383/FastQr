@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+	<shortcut
+		android:icon="@drawable/shortcut_clipboard"
+		android:shortcutId="clipboard"
+		android:shortcutShortLabel="@string/shortcut_clipboard">
+		<intent
+			android:action="android.intent.action.VIEW"
+			android:targetClass="ir.mmd.androidDev.fastQr.FloatingQrCodeActivity"
+			android:targetPackage="ir.mmd.androidDev.fastQr" />
+	</shortcut>
+	<shortcut
+		android:icon="@drawable/shortcut_wifi"
+		android:shortcutId="wifi"
+		android:shortcutShortLabel="@string/shortcut_wifi">
+		<intent
+			android:action="android.intent.action.VIEW"
+			android:targetClass="ir.mmd.androidDev.fastQr.MainActivity"
+			android:targetPackage="ir.mmd.androidDev.fastQr">
+			<extra
+				android:name="ir.mmd.androidDev.fastQr.TYPE"
+				android:value="WIFI" />
+		</intent>
+	</shortcut>
+	<shortcut
+		android:icon="@drawable/shortcut_contact"
+		android:shortcutId="contact"
+		android:shortcutShortLabel="@string/shortcut_contact">
+		<intent
+			android:action="android.intent.action.VIEW"
+			android:targetClass="ir.mmd.androidDev.fastQr.MainActivity"
+			android:targetPackage="ir.mmd.androidDev.fastQr">
+			<extra
+				android:name="ir.mmd.androidDev.fastQr.TYPE"
+				android:value="CONTACT" />
+		</intent>
+	</shortcut>
+</shortcuts>
